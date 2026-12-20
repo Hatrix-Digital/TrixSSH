@@ -1,6 +1,6 @@
 .mock-line { white-space: pre-wrap; }
 .mock-cursor {
-  display: inline-block; width: 7px; height: 13px; background: #22d3ee;
+  display: inline-block; width: 7px; height: 13px; background: #6d8cff;
   vertical-align: middle; margin-left: 2px; animation: blink 1s steps(2) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
@@ -12,10 +12,10 @@ kbd {
   font-weight: 600;
   padding: 4px 8px;
   border-radius: 6px;
-  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  background: linear-gradient(180deg, #1a1f2c 0%, #12161f 100%);
   border: 1px solid rgba(255,255,255,0.12);
   border-bottom: 3px solid rgba(0,0,0,0.5);
-  color: #22d3ee;
+  color: #6d8cff;
   box-shadow: 0 2px 0 rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
   transform: translateY(0);
   transition: transform 0.08s ease, border-bottom-width 0.08s ease, box-shadow 0.08s ease;
@@ -28,4 +28,4 @@ kbd:hover, kbd:active {
 }
 html { scroll-behavior: smooth; }
 body { -webkit-font-smoothing: antialiased; }
-::selection { background: rgba(34,211,238,0.3); }
+::selection { background: rgba(109,140,255,0.3); }

@@ -8,7 +8,7 @@ const { FitAddon } = window.FitAddon;
 const T = window.TRX;
 const S = (...a) => T.i18n.tr(...a);
 
-const PALETTE = ['#2bd576', '#3aa0ff', '#a78bfa', '#eebd5c', '#f6615c', '#22d3ee', '#ec4899', '#84cc16'];
+const PALETTE = ['#6d8cff', '#34d399', '#f0b64a', '#f46d6d', '#a78bfa', '#3ad6c8', '#ec4899', '#84cc16'];
 
 const state = {
   view: 'dashboard',
@@ -321,7 +321,7 @@ function dashCard(h) {
   const idCol = el('div', 'dc-id');
   const nameRow = el('div', 'dc-name');
   nameRow.appendChild(el('b', null, h.label));
-  nameRow.appendChild(el('span', `dc-badge ${h.authType}`, h.authType === 'key' ? '⚿ key' : '✶ psw'));
+  nameRow.appendChild(el('span', `dc-badge ${h.authType}`, h.authType === 'key' ? 'key' : 'psw'));
   idCol.appendChild(nameRow);
   idCol.appendChild(el('div', 'dc-addr', `${h.username}@${mask(h.host)}:${h.port}`));
   head.appendChild(idCol);
@@ -329,15 +329,15 @@ function dashCard(h) {
 
   /* actions */
   const actions = el('div', 'dc-actions');
-  const mkAct = (act, txt, title) => {
-    const b = el('button', 'dc-btn', txt);
+  const mkAct = (act, txt, title, cls) => {
+    const b = el('button', 'dc-btn' + (cls ? ' ' + cls : ''), txt);
     b.title = title;
     b.dataset.act = act;
     b.dataset.host = h.id;
     actions.appendChild(b);
   };
-  mkAct('sh', '⌘ sh', S('Otvori terminal'));
-  mkAct('files', '▤ files', S('Otvori SFTP'));
+  mkAct('sh', '⌘ sh', S('Otvori terminal'), 'dc-main');
+  mkAct('files', '▤ files', S('Otvori SFTP'), 'dc-main');
   mkAct('edit', '✎', S('Uredi'));
   const del = el('button', 'dc-btn danger', '🗑');
   del.title = S('Obriši (dvaput)');
@@ -345,7 +345,6 @@ function dashCard(h) {
   del.dataset.host = h.id;
   del.dataset.btn = '1';
   actions.appendChild(del);
-  card.appendChild(actions);
 
   /* metrics */
   const met = mon.metrics;
@@ -395,6 +394,9 @@ function dashCard(h) {
     chipRow.appendChild(el('span', 'dc-oschip', met.os.split(' ')[0]));
     card.appendChild(chipRow);
   }
+
+  /* actions footer */
+  card.appendChild(actions);
 
   /* right-click on the card */
   card.addEventListener('contextmenu', (e) => {
@@ -1167,8 +1169,8 @@ function drawSrvGraph(hostId, key) {
 
   const hist = state.hist.get(hostId) || {};
   const cs = getComputedStyle(document.body);
-  const acc = (cs.getPropertyValue('--acc') || '#8b7cff').trim();
-  const acc2 = (cs.getPropertyValue('--acc2') || '#38e0ff').trim();
+  const acc = (cs.getPropertyValue('--acc') || '#6d8cff').trim();
+  const acc2 = (cs.getPropertyValue('--acc2') || '#3ad6c8').trim();
 
   const series = key === 'net'
     ? [{ pts: hist.rx || [], color: acc2 }, { pts: hist.tx || [], color: acc }]
@@ -1238,7 +1240,7 @@ function drawSrvGraph(hostId, key) {
 function hexA(hex, a) {
   const m = String(hex || '').replace('#', '');
   const f = m.length === 3 ? m.split('').map((c) => c + c).join('') : m;
-  if (f.length < 6) return `rgba(139,124,255,${a})`;
+  if (f.length < 6) return `rgba(109,140,255,${a})`;
   const r = parseInt(f.slice(0, 2), 16);
   const g = parseInt(f.slice(2, 4), 16);
   const b = parseInt(f.slice(4, 6), 16);
@@ -1258,15 +1260,15 @@ function makeTerminal() {
     scrollback: 20000,
     convertEol: false,
     theme: {
-      background: '#0a0c14',
-      foreground: '#e6e9f2',
+      background: '#0a0c12',
+      foreground: '#e8ebf3',
       cursor: '#f7f7f7',
-      selectionBackground: 'rgba(139, 124, 255, .35)',
-      black: '#151823', red: '#f6615c', green: '#35d07f', yellow: '#eec25f',
-      blue: '#5ea2ff', magenta: '#c58fff', cyan: '#4dd3dd', white: '#e5e9f5',
-      brightBlack: '#5b6178', brightRed: '#ff7d78', brightGreen: '#59e99b',
-      brightYellow: '#f7d07e', brightBlue: '#84b6ff', brightMagenta: '#d8aeff',
-      brightCyan: '#77e2ea', brightWhite: '#ffffff',
+      selectionBackground: 'rgba(109, 140, 255, .32)',
+      black: '#141824', red: '#f46d6d', green: '#34d399', yellow: '#f0b64a',
+      blue: '#6d8cff', magenta: '#c58fff', cyan: '#3ad6c8', white: '#e5e9f5',
+      brightBlack: '#5c637a', brightRed: '#ff8888', brightGreen: '#5ee6b3',
+      brightYellow: '#f7cd7a', brightBlue: '#93abff', brightMagenta: '#d8aeff',
+      brightCyan: '#77e4da', brightWhite: '#ffffff',
     },
   });
   const fit = new FitAddon();

@@ -1930,7 +1930,7 @@ function createWindow() {
     height: 840,
     minWidth: 960,
     minHeight: 600,
-    backgroundColor: settings.theme === 'light' ? '#f3f4f8' : '#0a0c14',
+    backgroundColor: settings.theme === 'light' ? '#f2f4f9' : '#0b0d13',
     title: 'TrixSSH',
     icon: appIcon(),
     autoHideMenuBar: true,
